@@ -3,160 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exam Sit - AI Study Assistant</title>
+    <title>Gemini Flash - Assistant</title>
     <style>
+        /* Tout CSS la entegre lokalman ak stil Gemini nwa nèt */
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #111827; color: #f3f4f6; font-family: ui-sans-serif, system-ui, sans-serif; min-height: 100vh; }
-        header { border-bottom: 1px solid #1f2937; background-color: #030712; padding: 1rem; position: sticky; top: 0; z-index: 50; }
-        .header-container { max-width: 1152px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.25rem; font-weight: bold; color: #3b82f6; display: flex; align-items: center; gap: 0.5rem; }
-        .panic-btn { background-color: #dc2626; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.375rem 0.75rem; border-radius: 0.5rem; border: none; cursor: pointer; transition: background-color 0.2s; }
-        .panic-btn:hover { background-color: #b91c1c; }
-        .tag-trimestre { font-size: 0.75rem; background-color: #1f2937; color: #9ca3af; padding: 0.25rem 0.75rem; border-radius: 9999px; }
+        body { background-color: #131314; color: #e3e3e3; font-family: ui-sans-serif, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
         
-        main { max-width: 1152px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-        @media (min-width: 1024px) { main { grid-template-columns: 1fr 2fr; } }
-        
-        .box { background-color: #030712; border: 1px solid #1f2937; border-radius: 0.75rem; padding: 1.25rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; }
-        h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; color: #e5e7eb; }
-        .subtitle { font-size: 0.75rem; color: #9ca3af; margin-bottom: 1rem; }
-        
-        label { display: block; font-size: 0.75rem; font-weight: 500; color: #9ca3af; margin-bottom: 0.25rem; }
-        select, textarea, input[type="text"] { width: 100%; background-color: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 0.5rem; font-size: 0.875rem; color: #e5e7eb; outline: none; margin-bottom: 0.75rem; }
-        select:focus, textarea:focus, input[type="text"]:focus { border-color: #3b82f6; }
-        
-        .dropzone { width: 100%; border: 2px dashed #374151; border-radius: 0.75rem; padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; background-color: rgba(17, 24, 39, 0.5); color: #e5e7eb; margin-bottom: 0.75rem; }
-        .dropzone:hover { border-color: #3b82f6; }
-        .action-btn { width: 100%; background-color: #2563eb; color: white; font-weight: 600; padding: 0.625rem; border-radius: 0.5rem; font-size: 0.875rem; border: none; cursor: pointer; }
-        .action-btn:hover { background-color: #1d4ed8; }
-        
-        /* Chat Interface */
-        .chat-container { display: flex; flex-direction: column; height: 450px; background-color: #030712; border: 1px solid #1f2937; border-radius: 0.75rem; overflow: hidden; }
-        .chat-header { background-color: #111827; padding: 0.75rem 1rem; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; }
-        .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
-        
-        .msg { max-width: 80%; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 0.875rem; line-height: 1.4; }
-        .msg.user { background-color: #2563eb; color: white; align-self: flex-end; border-bottom-right-radius: 0; }
-        .msg.ai { background-color: #1f2937; color: #f3f4f6; align-self: flex-start; border-bottom-left-radius: 0; border: 1px solid #374151; }
-        
-        .chat-input-area { padding: 0.75rem; background-color: #111827; border-top: 1px solid #1f2937; display: flex; gap: 0.5rem; }
-        .chat-input-area input { margin-bottom: 0; flex: 1; }
-        .send-btn { background-color: #3b82f6; color: white; border: none; padding: 0 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
-        .send-btn:hover { background-color: #2563eb; }
+        /* Header Stil Gemini */
+        header { background-color: #131314; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
+        .header-left { display: flex; align-items: center; gap: 1rem; }
+        .menu-btn { background: none; border: none; color: #e3e3e3; font-size: 1.5rem; cursor: pointer; padding: 0.25rem; }
+        .logo-area { display: flex; align-items: center; gap: 0.375rem; font-size: 1.125rem; font-weight: 500; }
+        .logo-sub { color: #9aa0a6; font-size: 0.875rem; margin-left: 0.25rem; }
+        .header-right { display: flex; align-items: center; gap: 1rem; }
+        .icon-btn { background: none; border: none; color: #e3e3e3; font-size: 1.25rem; cursor: pointer; }
 
-        #panicPage { background-color: white; color: black; padding: 2rem; min-height: 100vh; font-family: Georgia, serif; }
-        #panicPage h1 { font-size: 1.875rem; font-weight: bold; border-bottom: 1px solid black; padding-bottom: 0.5rem; }
+        /* Meni Dewolan kache pou Panic Mode */
+        .sidebar-menu { display: none; position: absolute; top: 3.5rem; left: 0.5rem; background-color: #1e1f20; border: 1px solid #2f3032; border-radius: 0.5rem; padding: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); z-index: 100; }
+        .sidebar-item { background: none; border: none; color: #dc2626; font-weight: bold; font-size: 0.875rem; padding: 0.5rem 1rem; cursor: pointer; width: 100%; text-align: left; }
+
+        /* Zòn Kontni Chat la */
+        main { flex: 1; display: flex; flex-direction: column; max-width: 800px; width: 100%; margin: 0 auto; padding: 1rem; overflow-y: auto; padding-bottom: 90px; }
+        .chat-messages { display: flex; flex-direction: column; gap: 1.5rem; }
         
-        .flex-center { display: flex; align-items: center; gap: 0.5rem; }
-        .text-muted { font-size: 0.75rem; color: #9ca3af; font-family: monospace; }
+        /* Mesaj yo */
+        .msg { display: flex; flex-direction: column; gap: 0.25rem; max-width: 85%; }
+        .msg.user { align-self: flex-end; background-color: #2b2a2a; padding: 0.75rem 1rem; border-radius: 1.25rem; color: #e3e3e3; }
+        .msg.ai { align-self: flex-start; color: #e3e3e3; width: 100%; max-width: 100%; }
+        .msg-sender { font-size: 0.75rem; color: #9aa0a6; font-weight: 600; margin-bottom: 0.25rem; }
+        .msg-text { font-size: 0.938rem; line-height: 1.5; white-space: pre-wrap; }
+
+        /* Bar pou ekri anba a */
+        .input-container { position: fixed; bottom: 0; left: 0; right: 0; background-color: #131314; padding: 0.75rem 1rem; display: flex; justify-content: center; }
+        .input-wrapper { background-color: #1e1f20; border-radius: 9999px; width: 100%; max-width: 768px; display: flex; align-items: center; padding: 0.5rem 1rem; gap: 0.75rem; }
+        .input-wrapper input { flex: 1; background: none; border: none; color: #e3e3e3; outline: none; font-size: 1rem; padding: 0.25rem 0; }
+        .input-wrapper input::placeholder { color: #8e9193; }
+        .action-icon { background: none; border: none; color: #c4c7c5; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .action-icon:hover { color: #e3e3e3; }
+
+        /* File Preview Badge */
+        .file-preview { display: none; background-color: #2f3032; font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; max-width: max-content; }
+
+        /* Bwat flote pou Kalkilatris ak Kalite Voye (Modal) */
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-content { background-color: #1e1f20; border: 1px solid #2f3032; border-radius: 1rem; padding: 1.25rem; width: 100%; max-width: 340px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .modal-close { background: none; border: none; color: #9aa0a6; font-size: 1.25rem; cursor: pointer; }
+
+        /* Kalkilatris grid */
+        .calc-display { width: 100%; background-color: #131314; border: 1px solid #2f3032; border-radius: 0.5rem; padding: 0.75rem; text-align: right; font-family: monospace; font-size: 1.25rem; color: #4ade80; margin-bottom: 0.75rem; outline: none; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+        .calc-grid button { background-color: #2f3032; color: #e3e3e3; padding: 0.75rem; border-radius: 0.5rem; border: none; font-size: 1rem; cursor: pointer; }
+        .calc-grid button:hover { background-color: #3e4042; }
+        .calc-grid .btn-c { background-color: rgba(220, 38, 38, 0.2); color: #f87171; }
+        .calc-grid .btn-op { background-color: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+        .calc-grid .btn-eq { background-color: #16a34a; color: white; }
+
+        /* Opsyon lè w klike plis la */
+        .plus-options { display: flex; flex-direction: column; gap: 0.75rem; }
+        .opt-btn { background-color: #2f3032; color: #e3e3e3; border: none; padding: 0.75rem; border-radius: 0.5rem; text-align: left; font-size: 0.938rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+        .opt-btn:hover { background-color: #3e4042; }
+
+        /* Fo paj Panic Mode */
+        #panicPage { background-color: white; color: black; padding: 2rem; min-height: 100vh; font-family: Georgia, serif; display: none; }
+        #panicPage h1 { font-size: 1.875rem; font-weight: bold; border-bottom: 1px solid black; padding-bottom: 0.5rem; }
     </style>
 </head>
 <body>
 
-    <div id="panicPage" style="display: none;">
+    <!-- Mòd Sekrè Alèt -->
+    <div id="panicPage">
         <h1>Diksyonè Kreyòl - Trimès 3</h1>
-        <p style="font-style: italic; color: #4b5563;">Modil rechèch lengwistik pou elèv segondè.</p>
-        <button onclick="togglePanicMode()" style="margin-top: 2rem; font-size: 0.75rem; color: #9ca3af; background: none; border: none; text-decoration: underline; cursor: pointer;">Retounen nan etid</button>
+        <p style="font-style: italic; color: #4b5563; margin-top: 1rem;">Modil rechèch lengwistik pou elèv segondè.</p>
+        <button onclick="togglePanicMode()" style="margin-top: 2rem; font-size: 0.75rem; color: #9ca3af; background: none; border: none; text-decoration: underline; cursor: pointer;">Retounen</button>
     </div>
 
-    <div id="mainContent" style="display: block;">
+    <!-- Kontni Prensipal Sit la -->
+    <div id="mainContent" style="display: flex; flex-direction: column; min-height: 100vh;">
         <header>
-            <div class="header-container">
-                <h1 class="logo"><span>🧠</span> Exam Sit AI</h1>
-                <div class="flex-center">
-                    <button onclick="togglePanicMode()" class="panic-btn">🚨 PANIC MODE</button>
-                    <span class="tag-trimestre">Trimès 3</span>
+            <div class="header-left">
+                <button class="menu-btn" onclick="toggleSidebarMenu()">☰</button>
+                <div class="logo-area">
+                    <span>Gemini</span> <span class="logo-sub">Flash v2.5</span>
                 </div>
+                <!-- Bouton alèt kache anndan 3 ti ba yo -->
+                <div class="sidebar-menu" id="sidebarMenu">
+                    <button class="sidebar-item" onclick="togglePanicMode()">🚨 Mòd Alèt</button>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn">✏️</button>
+                <button class="icon-btn">⋮</button>
             </div>
         </header>
 
         <main>
-            <!-- Panel Kontwòl ak Voye Fichye -->
-            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-                <div class="box">
-                    <h2>Paramèt ak Fichye</h2>
-                    <p class="subtitle">Chwazi matyè a epi voye dokiman ou si ou vle.</p>
-                    
-                    <label>Chwazi Matyè a:</label>
-                    <select id="subjectSelect">
-                        <option value="fizik">Fizik</option>
-                        <option value="chimi">Chimi</option>
-                        <option value="math">Matematik</option>
-                        <option value="biologi">Biyoloji</option>
-                        <option value="francais">Fransè</option>
-                        <option value="creole">Kreyòl</option>
-                        <option value="philozofi">Filozofi</option>
-                    </select>
-
-                    <input type="file" id="fileSelector" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(event)">
-                    
-                    <div onclick="document.getElementById('fileSelector').click()" class="dropzone">
-                        <span style="font-size: 1.5rem;">📸</span>
-                        <span style="font-size: 0.875rem; font-weight: 500;">Mete yon Foto (Opsyonèl)</span>
-                        <span style="font-size: 0.75rem; color: #6b7280;" id="selectedFileName">Okenn fichye chwazi</span>
-                    </div>
-                    
-                    <button onclick="clearFile()" id="clearFileBtn" class="panic-btn" style="display:none; margin-bottom: 0.5rem; background-color: #374151;">Anile Foto a</button>
-                </div>
-            </div>
-
-            <!-- Panel Chat Pwofesyonèl la -->
-            <div class="chat-container">
-                <div class="chat-header">
-                    <div class="flex-center">
-                        <span style="color: #4ade80;">●</span>
-                        <span style="font-weight: 600; font-size: 0.875rem;">Asistan AI Ekspè</span>
-                    </div>
-                    <span class="text-muted" id="statusText">Sistèm Pare</span>
-                </div>
-
-                <!-- Kote mesaj yo ap parèt -->
-                <div class="chat-messages" id="chatMessages">
-                    <div class="msg ai">Bonjou Maxime! Mwen se asistan AI ou. Chwazi yon matyè, ekri m sa k ap toudi w la oswa voye yon foto egzamen pou m rezoud li nèt pou ou kounye a.</div>
-                </div>
-
-                <!-- Input pou Itilizatè a ekri -->
-                <div class="chat-input-area">
-                    <input type="text" id="userInput" placeholder="Poze AI a yon keksyon oswa esplike pwoblèm nan..." onkeypress="if(event.key === 'Enter') sendMessage()">
-                    <button onclick="sendMessage()" class="send-btn">Voye</button>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg ai">
+                    <div class="msg-sender">Gemini Flash</div>
+                    <div class="msg-text">Bonjou Maxime! Kouman mwen kapab ede w jodi a nan etid ou yo? Ou ka poze m keksyon oswa klike sou `+` la pou voye foto egzamen oubyen louvri kalkilatris la.</div>
                 </div>
             </div>
         </main>
+
+        <!-- Bar tèks Gemini anba a -->
+        <div class="input-container">
+            <div style="width: 100%; max-width: 768px; display: flex; flex-direction: column;">
+                <!-- Preview fichye chwazi -->
+                <div class="file-preview" id="filePreview">
+                    <span id="fileNameTxt">foto.jpg</span>
+                    <button onclick="clearSelectedFile()" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:bold;">X</button>
+                </div>
+                
+                <div class="input-wrapper">
+                    <!-- Bouton Plus pou plis opsyon -->
+                    <button class="action-icon" onclick="openModal('plusModal')">＋</button>
+                    
+                    <input type="text" id="userInput" placeholder="Demander à Gemini" onkeypress="if(event.key === 'Enter') sendMessage()">
+                    
+                    <button class="action-icon">🎙️</button>
+                    <button class="action-icon" onclick="sendMessage()" style="color: #3b82f6;">➔</button>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- Modal pou Bouton Plus la -->
+    <div class="modal" id="plusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size: 1rem;">Opsyon Aksyon</h3>
+                <button class="modal-close" onclick="closeModal('plusModal')">✕</button>
+            </div>
+            <div class="plus-options">
+                <button class="opt-btn" onclick="triggerFileUpload('exam')">📸 Voye Foto Egzamen (Pou Rezoud)</button>
+                <button class="opt-btn" onclick="triggerFileUpload('note')">📚 Voye Foto Nòt (Pou Sove)</button>
+                <button class="opt-btn" onclick="openCalculator()">🧮 Louvri Calculatrice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pou Calculatrice -->
+    <div class="modal" id="calcModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size: 1rem;">Calculatrice</h3>
+                <button class="modal-close" onclick="closeModal('calcModal')">✕</button>
+            </div>
+            <input type="text" id="calcDisplay" readonly class="calc-display" value="0">
+            <div class="calc-grid">
+                <button onclick="pressCalc('C')" class="btn-c">C</button>
+                <button onclick="pressCalc('sin')" class="btn-op">sin</button>
+                <button onclick="pressCalc('cos')" class="btn-op">cos</button>
+                <button onclick="pressCalc('/')" class="btn-op">/</button>
+                
+                <button onclick="pressCalc('7')">7</button>
+                <button onclick="pressCalc('8')">8</button>
+                <button onclick="pressCalc('9')">9</button>
+                <button onclick="pressCalc('*')" class="btn-op">*</button>
+                
+                <button onclick="pressCalc('4')">4</button>
+                <button onclick="pressCalc('5')">5</button>
+                <button onclick="pressCalc('6')">6</button>
+                <button onclick="pressCalc('-')" class="btn-op">-</button>
+                
+                <button onclick="pressCalc('1')">1</button>
+                <button onclick="pressCalc('2')">2</button>
+                <button onclick="pressCalc('3')">3</button>
+                <button onclick="pressCalc('+')" class="btn-op">+</button>
+                
+                <button onclick="pressCalc('0')">0</button>
+                <button onclick="pressCalc('.')">.</button>
+                <button onclick="pressCalc('sqrt')" class="btn-op">√</button>
+                <button onclick="pressCalc('=')" class="btn-eq">=</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input file kache anba a -->
+    <input type="file" id="hiddenFileSelector" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
 
     <script>
         let selectedFile = null;
+        let currentUploadType = 'exam'; // 'exam' oswa 'note'
+        let calcVal = "";
 
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) {
-                selectedFile = file;
-                document.getElementById('selectedFileName').innerText = file.name;
-                document.getElementById('clearFileBtn').style.display = 'block';
-                appendMessage('user', `Mwen chwazi foto: ${file.name}`);
-            }
-        }
-
-        function clearFile() {
-            selectedFile = null;
-            document.getElementById('selectedFileName').innerText = "Okenn fichye chwazi";
-            document.getElementById('clearFileBtn').style.display = 'none';
-        }
-
-        function appendMessage(sender, text) {
-            const chatMessages = document.getElementById('chatMessages');
-            const msgDiv = document.createElement('div');
-            msgDiv.classList.add('msg', sender);
-            msgDiv.innerText = text;
-            chatMessages.appendChild(msgDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+        function toggleSidebarMenu() {
+            const menu = document.getElementById('sidebarMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
         }
 
         function togglePanicMode() {
             const mainContent = document.getElementById('mainContent');
             const panicPage = document.getElementById('panicPage');
+            document.getElementById('sidebarMenu').style.display = 'none';
+            
             if (mainContent.style.display === 'none') {
-                mainContent.style.display = 'block';
+                mainContent.style.display = 'flex';
                 panicPage.style.display = 'none';
             } else {
                 mainContent.style.display = 'none';
@@ -164,54 +207,118 @@
             }
         }
 
-        // FONKSYON REYÈL KI POSE KEKSYON OKANMAN VOYE FOTO BAY BACKEND PYTHON LAN
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function openCalculator() {
+            closeModal('plusModal');
+            openModal('calcModal');
+        }
+
+        function triggerFileUpload(type) {
+            currentUploadType = type;
+            closeModal('plusModal');
+            document.getElementById('hiddenFileSelector').click();
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedFile = file;
+                const preview = document.getElementById('filePreview');
+                document.getElementById('fileNameTxt').innerText = `[${currentUploadType === 'exam' ? 'Egzamen' : 'Nòt'}] ${file.name}`;
+                preview.style.display = 'flex';
+            }
+        }
+
+        function clearSelectedFile() {
+            selectedFile = null;
+            document.getElementById('filePreview').style.display = 'none';
+        }
+
+        function appendMessage(sender, text) {
+            const chatMessages = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('msg', sender);
+            
+            const senderName = sender === 'user' ? 'Maxime' : 'Gemini Flash';
+            msgDiv.innerHTML = `<div class="msg-sender">${senderName}</div><div class="msg-text">${text}</div>`;
+            
+            chatMessages.appendChild(msgDiv);
+            main = document.querySelector('main');
+            main.scrollTop = main.scrollHeight;
+        }
+
         async function sendMessage() {
             const inputField = document.getElementById('userInput');
             const text = inputField.value.trim();
-            const subject = document.getElementById('subjectSelect').value;
-            const statusText = document.getElementById('statusText');
 
             if (!text && !selectedFile) return;
 
-            // Afiche mesaj itilizatè a si l te ekri yon tèks
-            if (text) {
+            let promptText = text;
+            if (selectedFile) {
+                appendMessage('user', `🖼️ Voye foto: ${selectedFile.name}\n${text}`);
+            } else {
                 appendMessage('user', text);
-                inputField.value = "";
             }
+            
+            inputField.value = "";
+            const currentFile = selectedFile;
+            const currentType = currentUploadType;
+            clearSelectedFile();
 
-            statusText.innerText = "AI ap kalkile...";
-            appendMessage('ai', "Mwen resevwa demann ou an, m ap trete l ak sèvè a...");
+            // Simulation oswa Koneksyon API
+            appendMessage('ai', "Thinking...");
 
             const formData = new FormData();
-            if (selectedFile) {
-                formData.append('file', selectedFile);
-            }
-            formData.append('prompt', text);
-            formData.append('subject', subject);
+            if (currentFile) formData.append('file', currentFile);
+            formData.append('prompt', promptText);
+            formData.append('type', currentType);
 
             try {
-                // Koneksyon dirèk ak Backend Python lokal ou a
                 const response = await fetch('http://127.0.0.1:5000/api/solve-exam', {
                     method: 'POST',
                     body: formData
                 });
-
                 const data = await response.json();
-
+                
+                // Retire mesaj "Thinking..." lan pou mete vrè repons lan
+                const lastMsg = document.getElementById('chatMessages').lastChild;
                 if (data.success) {
-                    appendMessage('ai', data.solution);
-                    statusText.innerText = "Sistèm Pare";
+                    lastMsg.querySelector('.msg-text').innerText = data.solution;
                 } else {
-                    appendMessage('ai', `Erè nan sèvè: ${data.error}`);
-                    statusText.innerText = "Erè";
+                    lastMsg.querySelector('.msg-text').innerText = `Erè: ${data.error}`;
                 }
             } catch (error) {
-                appendMessage('ai', "Mwen pa ka kontakte sèvè Python an. Asire w `app.py` ap kouri sou PC ou!");
-                statusText.innerText = "Erè Koneksyon";
-                console.error(error);
+                const lastMsg = document.getElementById('chatMessages').lastChild;
+                lastMsg.querySelector('.msg-text').innerText = "Erè rezo. Asire w kòd Python (app.py) a ap kouri an lokal.";
             }
+        }
 
-            clearFile();
+        function pressCalc(key) {
+            const display = document.getElementById('calcDisplay');
+            if (key === 'C') { calcVal = ""; display.value = "0"; }
+            else if (key === '=') {
+                try { if (calcVal !== "") { display.value = eval(calcVal); calcVal = display.value; } }
+                catch(e) { display.value = "Erè"; calcVal = ""; }
+            } else if (key === 'sin' || key === 'cos' || key === 'sqrt') {
+                try {
+                    let currentNum = parseFloat(display.value || 0);
+                    let res = 0;
+                    if (key === 'sin') res = Math.sin(currentNum * Math.PI / 180);
+                    if (key === 'cos') res = Math.cos(currentNum * Math.PI / 180);
+                    if (key === 'sqrt') res = Math.sqrt(currentNum);
+                    display.value = res; calcVal = res.toString();
+                } catch(e) { display.value = "Erè"; calcVal = ""; }
+            } else {
+                if (display.value === "0" && key !== '.') calcVal = "";
+                calcVal += key; display.value = calcVal;
+            }
         }
     </script>
 </body>
