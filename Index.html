@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Sit - AI Study Assistant</title>
+    <!-- Tailwind CSS v4 pou bèl stil rapid -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .hidden-input { display: none; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-gray-800 bg-gray-950 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-blue-500 flex items-center gap-2">
+                <span>🧠</span> Exam Sit AI
+            </h1>
+            <span class="text-xs bg-gray-800 text-gray-400 px-3 py-1 rounded-full">Trimès 3 - Mòd Similarite</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto p-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left Column: Upload & Control Panel -->
+        <div class="lg:col-span-1 space-y-6">
+            <!-- Upload Box -->
+            <div class="bg-gray-950 border border-gray-800 rounded-xl p-5 shadow-lg">
+                <h2 class="text-lg font-semibold mb-3 text-gray-200">Voye Fichye / Foto</h2>
+                <p class="text-xs text-gray-400 mb-4">Voye nòt klas yo chak jou oswa yon egzamen pou korije.</p>
+                
+                <div class="space-y-3">
+                    <!-- Seleksyon Matyè -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Chwazi Matyè a:</label>
+                        <select id="subjectSelect" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2 text-sm text-gray-200 focus:outline-none focus:border-blue-500">
+                            <option value="fizik">Fizik</option>
+                            <option value="chimi">Chimi</option>
+                            <option value="math">Matematik (Pwof, Swit, Stat...)</option>
+                            <option value="biologi">Biyoloji</option>
+                            <option value="geologie">Geyoloji</option>
+                            <option value="francais">Fransè</option>
+                            <option value="creole">Kreyòl</option>
+                            <option value="geographie">Jewografi</option>
+                            <option value="philozofi">Filozofi</option>
+                            <option value="anglais">Anglè</option>
+                            <option value="espagnol">Espanyòl</option>
+                            <option value="histoire_g">Istwa Jeneral</option>
+                            <option value="histoire_h">Istwa d Ayiti</option>
+                        </select>
+                    </div>
+
+                    <!-- Tip Fichye -->
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Kisa w ap voye a?</label>
+                        <select id="uploadType" class="w-full bg-gray-900 border border-gray-700 rounded-lg p-2 text-sm text-gray-200 focus:outline-none focus:border-blue-500">
+                            <option value="note">Nòt Klas (Pou Memwa AI a)</option>
+                            <option value="exam">Fèy Egzamen (Pou Korije)</option>
+                        </select>
+                    </div>
+
+                    <!-- Input file kache -->
+                    <input type="file" id="fileSelector" accept="image/*,.pdf" class="hidden-input" onchange="handleFileSelect(event)">
+                    
+                    <!-- Dropzone -->
+                    <button onclick="document.getElementById('fileSelector').click()" class="w-full border-2 border-dashed border-gray-700 hover:border-blue-500 rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-gray-900/50">
+                        <span class="text-2xl">📸</span>
+                        <span class="text-sm text-gray-300 font-medium">Foto oswa dokiman</span>
+                        <span class="text-xs text-gray-500" id="selectedFileName">Okenn fichye chwazi</span>
+                    </button>
+
+                    <button onclick="processUpload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition-colors shadow-md">
+                        Analize ak Sove
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kalkilatris Syantifik Entegre -->
+            <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 shadow-lg">
+                <h2 class="text-sm font-semibold mb-3 text-gray-400 uppercase tracking-wider">🧮 Calculatrice Scientifique</h2>
+                
+                <!-- Ekran Kalkilatris la -->
+                <input type="text" id="calcDisplay" readonly class="w-full bg-gray-900 border border-gray-800 rounded-lg p-3 text-right text-xl font-mono mb-3 text-green-400 focus:outline-none" value="0">
+                
+                <!-- Bouton yo -->
+                <div class="grid grid-cols-4 gap-2 text-sm font-mono">
+                    <button onclick="pressCalc('C')" class="bg-red-900/50 hover:bg-red-900 p-2 rounded text-red-200">C</button>
+                    <button onclick="pressCalc('sin')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300">sin</button>
+                    <button onclick="pressCalc('cos')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300">cos</button>
+                    <button onclick="pressCalc('/')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">/</button>
+                    
+                    <button onclick="pressCalc('7')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">7</button>
+                    <button onclick="pressCalc('8')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">8</button>
+                    <button onclick="pressCalc('9')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">9</button>
+                    <button onclick="pressCalc('*')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">*</button>
+                    
+                    <button onclick="pressCalc('4')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">4</button>
+                    <button onclick="pressCalc('5')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">5</button>
+                    <button onclick="pressCalc('6')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">6</button>
+                    <button onclick="pressCalc('-')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">-</button>
+                    
+                    <button onclick="pressCalc('1')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">1</button>
+                    <button onclick="pressCalc('2')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">2</button>
+                    <button onclick="pressCalc('3')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">3</button>
+                    <button onclick="pressCalc('+')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">+</button>
+                    
+                    <button onclick="pressCalc('0')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">0</button>
+                    <button onclick="pressCalc('.')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">.</button>
+                    <button onclick="pressCalc('sqrt')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300">√</button>
+                    <button onclick="pressCalc('=')" class="bg-green-600 hover:bg-green-700 p-2 rounded text-white font-bold">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: AI Terminal / Console UI -->
+        <div class="lg:col-span-2 flex flex-col bg-gray-950 border border-gray-800 rounded-xl overflow-hidden shadow-lg min-h-[550px] lg:h-[700px]">
+            <!-- Terminal Header -->
+            <div class="bg-gray-900 px-4 py-3 border-b border-gray-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                    <span class="text-xs font-mono text-gray-400 ml-2">ai_terminal_output.log</span>
+                </div>
+                <div class="text-xs text-blue-400 font-mono" id="memoryStats">Memwa: 0 nòt sove</div>
+            </div>
+
+            <!-- Terminal Logs Display -->
+            <div id="terminalLogs" class="p-4 flex-1 overflow-y-auto font-mono text-sm space-y-3 scrollbar-thin">
+                <div class="text-gray-500">&gt; Sistèm "Exam Sit" la pare. Mòd Similarite Aktive (Kopi estil ak fòma nòt yo pou sekirite)...</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript Lojik -->
+    <script>
+        // Baz Done lokal pou simulation tout matyè yo mande yo
+        let aiMemory = {
+            fizik: [], chimi: [], math: [], biologi: [], geologie: [],
+            francais: [], creole: [], geographie: [], philozofi: [],
+            anglais: [], espagnol: [], histoire_g: [], histoire_h: []
+        };
+
+        let selectedFile = null;
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedFile = file;
+                document.getElementById('selectedFileName').innerText = file.name;
+                logToTerminal(`Fichye chwazi: ${file.name} (${Math.round(file.size/1024)} KB)`, 'info');
+            }
+        }
+
+        function logToTerminal(message, type = 'info') {
+            const terminal = document.getElementById('terminalLogs');
+            const logEntry = document.createElement('div');
+            let color = 'text-gray-300';
+            let prefix = '&gt; ';
+            
+            if (type === 'success') color = 'text-green-400';
+            if (type === 'error') color = 'text-red-400';
+            if (type === 'warning') color = 'text-yellow-500';
+            if (type === 'ai') { color = 'text-blue-400'; prefix = '[AI]: '; }
+
+            logEntry.className = `${color} leading-relaxed`;
+            logEntry.innerHTML = `${prefix}${message}`;
+            terminal.appendChild(logEntry);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function updateMemoryStats() {
+            let total = 0;
+            for (let matyè in aiMemory) {
+                total += aiMemory[matyè].length;
+            }
+            document.getElementById('memoryStats').innerText = `Memwa: ${total} nòt sove`;
+        }
+
+        function processUpload() {
+            if (!selectedFile) {
+                logToTerminal("Erè: Tanpri chwazi yon foto oswa yon fichye nòt anvan.", 'error');
+                return;
+            }
+
+            const subject = document.getElementById('subjectSelect').value;
+            const uploadType = document.getElementById('uploadType').value;
+            const subjectText = document.getElementById('subjectSelect').options[document.getElementById('subjectSelect').selectedIndex].text;
+
+            logToTerminal(`Inisyalizasyon analiz sou matyè [${subjectText}]...`, 'info');
+
+            setTimeout(() => {
+                if (uploadType === 'note') {
+                    // Sove nan memwa matyè sa a espesifikman
+                    aiMemory[subject].push({
+                        name: selectedFile.name,
+                        date: new Date().toLocaleDateString()
+                    });
+
+                    logToTerminal(`Klasifikasyon reyisi: Mete nan dosye **${subjectText}**`, 'success');
+                    logToTerminal(`Done fòma ak stil ekriti pwofè a kalibre nan memwa sistèm nan.`, 'ai');
+                    updateMemoryStats();
+
+                } else if (uploadType === 'exam') {
+                    logToTerminal(`MÒD SIMILARITE: Eskane imaj la epi kopye fòma egzak memwa a...`, 'warning');
+
+                    setTimeout(() => {
+                        const isTextSubject = ['francais', 'creole', 'geographie', 'philozofi', 'anglais', 'espagnol', 'histoire_g', 'histoire_h'].includes(subject);
+
+                        if (isTextSubject) {
+                            logToTerminal(`ANALIZ TÈKS AK SIMILARITE EGZAK (AI Santral):`, "success");
+                            logToTerminal(`Mwen rale repons yo dirèkteman nan fraz ak mo pwofè a te itilize nan tèks la pou evite tras AI.`, "ai");
+                            
+                            setTimeout(() => {
+                                logToTerminal(`<br><b class="text-white">1. Ki est la mère de Lucilien?</b><br><span class="text-green-400">-> Rose bâtîtes</span> <span class="text-xs text-gray-500">(Kopi kòn ak sa k nan memwa a)</span>`, "info");
+                                logToTerminal(`<br><b class="text-white">2. Quel est le thème principal du texte?</b><br><span class="text-green-400">-> La liberté des esclaves d'après le manuscrit.</span>`, "info");
+                            }, 1000);
+
+                        } else {
+                            // Lojik pou Syans (Chanje chif sèlman, kite fòma ekriti pwofè a)
+                            logToTerminal(`ALINYÈMAN SOU METÒD PWOFÈ A: Ranplase chif yo sèlman san chanje estrikti a.`, "ai");
+                            setTimeout(() => {
+                                logToTerminal(`<br><b class="text-white">Pwoblèm chimi detekte (Estrikti memwa):</b><br>
+                                <span class="text-gray-400">Pwofè a itilize fòmil: n = m / M</span><br>
+                                <span class="text-gray-400">Nouvo chif fèy egzamen an: m = 25g, M = 50g/mol</span><br>
+                                <b class="text-white">Repons kalibre:</b><br>
+                                <span class="text-green-400">n = 25 / 50 = 0.5 mol</span>`, "info");
+                            }, 1000);
+                        }
+                    }, 1200);
+                }
+
+                // Reyisyalize fòm lan
+                selectedFile = null;
+                document.getElementById('fileSelector').value = "";
+                document.getElementById('selectedFileName').innerText = "Okenn fichye chwazi";
+            }, 1200);
+        }
+
+        // LOJIK KALKILATRIS SYANTIFIK LA
+        let calcVal = "";
+        function pressCalc(key) {
+            const display = document.getElementById('calcDisplay');
+            if (key === 'C') {
+                calcVal = "";
+                display.value = "0";
+            } else if (key === '=') {
+                try {
+                    if (calcVal !== "") {
+                        display.value = eval(calcVal);
+                        calcVal = display.value;
+                    }
+                } catch(e) {
+                    display.value = "Erè";
+                    calcVal = "";
+                }
+            } else if (key === 'sin' || key === 'cos' || key === 'sqrt') {
+                try {
+                    let currentNum = parseFloat(display.value || 0);
+                    let res = 0;
+                    if (key === 'sin') res = Math.sin(currentNum * Math.PI / 180);
+                    if (key === 'cos') res = Math.cos(currentNum * Math.PI / 180);
+                    if (key === 'sqrt') res = Math.sqrt(currentNum);
+                    
+                    display.value = res;
+                    calcVal = res.toString();
+                } catch(e) {
+                    display.value = "Erè";
+                    calcVal = "";
+                }
+            } else {
+                if (display.value === "0" && key !== '.') calcVal = "";
+                calcVal += key;
+                display.value = calcVal;
+            }
+        }
+    </script>
+</body>
+</html>
