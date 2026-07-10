@@ -3,323 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gemini Flash - Assistant</title>
+    <title>L.U.C - Level Up Collective</title>
     <style>
-        /* Tout CSS la entegre lokalman ak stil Gemini nwa nèt */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #131314; color: #e3e3e3; font-family: ui-sans-serif, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        /* === VARYAB & BAZ === */
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gold: #d4af37;
+            --gray-light: #f5f5f7;
+            --gray-dark: #1d1d1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* === ANIMASYON (FADE IN) === */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === NAVIGASYON === */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            transition: 0.3s;
+        }
+
+        /* === HERO SECTION === */
+        #hero {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('edited-image.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: var(--black);
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        /* === STORY SECTION === */
+        #story {
+            padding: 120px 5%;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        #story h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        #story p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--gray-dark);
+            font-weight: 400;
+        }
+
+        /* === MEDIA SECTION === */
+        #media {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 100px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background-color: #222;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Placeholder pour videyo */
+        .video-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
         
-        /* Header Stil Gemini */
-        header { background-color: #131314; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
-        .header-left { display: flex; align-items: center; gap: 1rem; }
-        .menu-btn { background: none; border: none; color: #e3e3e3; font-size: 1.5rem; cursor: pointer; padding: 0.25rem; }
-        .logo-area { display: flex; align-items: center; gap: 0.375rem; font-size: 1.125rem; font-weight: 500; }
-        .logo-sub { color: #9aa0a6; font-size: 0.875rem; margin-left: 0.25rem; }
-        .header-right { display: flex; align-items: center; gap: 1rem; }
-        .icon-btn { background: none; border: none; color: #e3e3e3; font-size: 1.25rem; cursor: pointer; }
+        .play-btn {
+            position: absolute;
+            font-size: 3rem;
+            color: var(--white);
+            opacity: 0.8;
+            cursor: pointer;
+        }
 
-        /* Meni Dewolan kache pou Panic Mode */
-        .sidebar-menu { display: none; position: absolute; top: 3.5rem; left: 0.5rem; background-color: #1e1f20; border: 1px solid #2f3032; border-radius: 0.5rem; padding: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.3); z-index: 100; }
-        .sidebar-item { background: none; border: none; color: #dc2626; font-weight: bold; font-size: 0.875rem; padding: 0.5rem 1rem; cursor: pointer; width: 100%; text-align: left; }
+        /* === STORE SECTION === */
+        #store {
+            padding: 100px 5%;
+            background-color: var(--gray-light);
+        }
 
-        /* Zòn Kontni Chat la */
-        main { flex: 1; display: flex; flex-direction: column; max-width: 800px; width: 100%; margin: 0 auto; padding: 1rem; overflow-y: auto; padding-bottom: 90px; }
-        .chat-messages { display: flex; flex-direction: column; gap: 1.5rem; }
-        
-        /* Mesaj yo */
-        .msg { display: flex; flex-direction: column; gap: 0.25rem; max-width: 85%; }
-        .msg.user { align-self: flex-end; background-color: #2b2a2a; padding: 0.75rem 1rem; border-radius: 1.25rem; color: #e3e3e3; }
-        .msg.ai { align-self: flex-start; color: #e3e3e3; width: 100%; max-width: 100%; }
-        .msg-sender { font-size: 0.75rem; color: #9aa0a6; font-weight: 600; margin-bottom: 0.25rem; }
-        .msg-text { font-size: 0.938rem; line-height: 1.5; white-space: pre-wrap; }
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-        /* Bar pou ekri anba a */
-        .input-container { position: fixed; bottom: 0; left: 0; right: 0; background-color: #131314; padding: 0.75rem 1rem; display: flex; justify-content: center; }
-        .input-wrapper { background-color: #1e1f20; border-radius: 9999px; width: 100%; max-width: 768px; display: flex; align-items: center; padding: 0.5rem 1rem; gap: 0.75rem; }
-        .input-wrapper input { flex: 1; background: none; border: none; color: #e3e3e3; outline: none; font-size: 1rem; padding: 0.25rem 0; }
-        .input-wrapper input::placeholder { color: #8e9193; }
-        .action-icon { background: none; border: none; color: #c4c7c5; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .action-icon:hover { color: #e3e3e3; }
+        .product-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
 
-        /* File Preview Badge */
-        .file-preview { display: none; background-color: #2f3032; font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; max-width: max-content; }
+        .product-card:hover {
+            transform: scale(1.03);
+        }
 
-        /* Bwat flote pou Kalkilatris ak Kalite Voye (Modal) */
-        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
-        .modal-content { background-color: #1e1f20; border: 1px solid #2f3032; border-radius: 1rem; padding: 1.25rem; width: 100%; max-width: 340px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-        .modal-close { background: none; border: none; color: #9aa0a6; font-size: 1.25rem; cursor: pointer; }
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
 
-        /* Kalkilatris grid */
-        .calc-display { width: 100%; background-color: #131314; border: 1px solid #2f3032; border-radius: 0.5rem; padding: 0.75rem; text-align: right; font-family: monospace; font-size: 1.25rem; color: #4ade80; margin-bottom: 0.75rem; outline: none; }
-        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
-        .calc-grid button { background-color: #2f3032; color: #e3e3e3; padding: 0.75rem; border-radius: 0.5rem; border: none; font-size: 1rem; cursor: pointer; }
-        .calc-grid button:hover { background-color: #3e4042; }
-        .calc-grid .btn-c { background-color: rgba(220, 38, 38, 0.2); color: #f87171; }
-        .calc-grid .btn-op { background-color: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-        .calc-grid .btn-eq { background-color: #16a34a; color: white; }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
 
-        /* Opsyon lè w klike plis la */
-        .plus-options { display: flex; flex-direction: column; gap: 0.75rem; }
-        .opt-btn { background-color: #2f3032; color: #e3e3e3; border: none; padding: 0.75rem; border-radius: 0.5rem; text-align: left; font-size: 0.938rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
-        .opt-btn:hover { background-color: #3e4042; }
+        .product-price {
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+        }
 
-        /* Fo paj Panic Mode */
-        #panicPage { background-color: white; color: black; padding: 2rem; min-height: 100vh; font-family: Georgia, serif; display: none; }
-        #panicPage h1 { font-size: 1.875rem; font-weight: bold; border-bottom: 1px solid black; padding-bottom: 0.5rem; }
+        .btn-buy {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.5rem; }
+            #story p { font-size: 1.2rem; }
+            .nav-links { display: none; /* Ka ajoute yon menu hamburger pita */ }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Mòd Sekrè Alèt -->
-    <div id="panicPage">
-        <h1>Diksyonè Kreyòl - Trimès 3</h1>
-        <p style="font-style: italic; color: #4b5563; margin-top: 1rem;">Modil rechèch lengwistik pou elèv segondè.</p>
-        <button onclick="togglePanicMode()" style="margin-top: 2rem; font-size: 0.75rem; color: #9ca3af; background: none; border: none; text-decoration: underline; cursor: pointer;">Retounen</button>
-    </div>
+    <!-- Navigasyon -->
+    <nav>
+        <div class="logo">
+            <!-- Sèvi ak logo L.U.C a isit la -->
+            <img src="edited-image_2.png" alt="LUC Logo">
+        </div>
+        <div class="nav-links">
+            <a href="#story">Istwa Nou</a>
+            <a href="#media">Medya</a>
+            <a href="#store">Boutik</a>
+        </div>
+    </nav>
 
-    <!-- Kontni Prensipal Sit la -->
-    <div id="mainContent" style="display: flex; flex-direction: column; min-height: 100vh;">
-        <header>
-            <div class="header-left">
-                <button class="menu-btn" onclick="toggleSidebarMenu()">☰</button>
-                <div class="logo-area">
-                    <span>Gemini</span> <span class="logo-sub">Flash v2.5</span>
-                </div>
-                <!-- Bouton alèt kache anndan 3 ti ba yo -->
-                <div class="sidebar-menu" id="sidebarMenu">
-                    <button class="sidebar-item" onclick="togglePanicMode()">🚨 Mòd Alèt</button>
-                </div>
-            </div>
-            <div class="header-right">
-                <button class="icon-btn">✏️</button>
-                <button class="icon-btn">⋮</button>
-            </div>
-        </header>
+    <!-- Vitrinn Prensipal -->
+    <header id="hero">
+        <h1 class="fade-in">REVOLISYON AN KÒMANSE LA.</h1>
+        <p class="fade-in">Stil, Kilti, ak Kreyativite san limit. Nou se Level Up Collective.</p>
+        <a href="#store"><button class="btn fade-in">Eksplore Koleksyon an</button></a>
+    </header>
 
-        <main>
-            <div class="chat-messages" id="chatMessages">
-                <div class="msg ai">
-                    <div class="msg-sender">Gemini Flash</div>
-                    <div class="msg-text">Bonjou Maxime! Kouman mwen kapab ede w jodi a nan etid ou yo? Ou ka poze m keksyon oswa klike sou `+` la pou voye foto egzamen oubyen louvri kalkilatris la.</div>
-                </div>
-            </div>
-        </main>
+    <!-- Istwa Mak la -->
+    <section id="story">
+        <h2 class="fade-in">Kiyès Nou Ye</h2>
+        <p class="fade-in">
+            Nan kafou kote kilti rankontre kreyativite, Level Up Collective (L.U.C) fèt. Nou pa jis yon gwoup jèn k ap fè foto; nou se frè, nou se yon fanmi, nou se yon revolisyon kiltirèl k ap soti an Ayiti pou klere nan je mond lan. Chak rad nou mete, chak videyo nou fè, se yon mesaj: Pa janm sispann gade pi wo, pa janm sispann Level Up.
+        </p>
+    </section>
 
-        <!-- Bar tèks Gemini anba a -->
-        <div class="input-container">
-            <div style="width: 100%; max-width: 768px; display: flex; flex-direction: column;">
-                <!-- Preview fichye chwazi -->
-                <div class="file-preview" id="filePreview">
-                    <span id="fileNameTxt">foto.jpg</span>
-                    <button onclick="clearSelectedFile()" style="background:none; border:none; color:#f87171; cursor:pointer; font-weight:bold;">X</button>
-                </div>
-                
-                <div class="input-wrapper">
-                    <!-- Bouton Plus pou plis opsyon -->
-                    <button class="action-icon" onclick="openModal('plusModal')">＋</button>
-                    
-                    <input type="text" id="userInput" placeholder="Demander à Gemini" onkeypress="if(event.key === 'Enter') sendMessage()">
-                    
-                    <button class="action-icon">🎙️</button>
-                    <button class="action-icon" onclick="sendMessage()" style="color: #3b82f6;">➔</button>
-                </div>
+    <!-- Medya / Videyo -->
+    <section id="media">
+        <h2 class="section-title fade-in">Eksperyans Sinema</h2>
+        <div class="media-grid">
+            <!-- Kat Videyo 1 -->
+            <div class="video-card fade-in">
+                <img src="2CE1BE33-8EFB-44AC-B389-181176CF7C7E.jpeg" alt="Video Thumbnail 1">
+                <div class="play-btn">▶</div>
+            </div>
+            <!-- Kat Videyo 2 -->
+            <div class="video-card fade-in">
+                <img src="edited-image_3.png" alt="Video Thumbnail 2">
+                <div class="play-btn">▶</div>
+            </div>
+            <!-- Kat Videyo 3 -->
+            <div class="video-card fade-in">
+                <img src="edited-image.png" alt="Video Thumbnail 3">
+                <div class="play-btn">▶</div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Modal pou Bouton Plus la -->
-    <div class="modal" id="plusModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 style="font-size: 1rem;">Opsyon Aksyon</h3>
-                <button class="modal-close" onclick="closeModal('plusModal')">✕</button>
+    <!-- Boutik Rad -->
+    <section id="store">
+        <h2 class="section-title fade-in" style="color: var(--black);">L.U.C Store</h2>
+        <div class="store-grid">
+            <!-- Pwodwi 1 -->
+            <div class="product-card fade-in">
+                <!-- Mete yon imaj t-shirt isit la -->
+                <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
+                <h3 class="product-title">The Revolution Tee</h3>
+                <p class="product-price">$25.00</p>
+                <button class="btn-buy">Achte Kounye a</button>
             </div>
-            <div class="plus-options">
-                <button class="opt-btn" onclick="triggerFileUpload('exam')">📸 Voye Foto Egzamen (Pou Rezoud)</button>
-                <button class="opt-btn" onclick="triggerFileUpload('note')">📚 Voye Foto Nòt (Pou Sove)</button>
-                <button class="opt-btn" onclick="openCalculator()">🧮 Louvri Calculatrice</button>
+            <!-- Pwodwi 2 -->
+            <div class="product-card fade-in">
+                <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
+                <h3 class="product-title">Collective Hoodie (Black)</h3>
+                <p class="product-price">$55.00</p>
+                <button class="btn-buy">Achte Kounye a</button>
             </div>
-        </div>
-    </div>
-
-    <!-- Modal pou Calculatrice -->
-    <div class="modal" id="calcModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 style="font-size: 1rem;">Calculatrice</h3>
-                <button class="modal-close" onclick="closeModal('calcModal')">✕</button>
-            </div>
-            <input type="text" id="calcDisplay" readonly class="calc-display" value="0">
-            <div class="calc-grid">
-                <button onclick="pressCalc('C')" class="btn-c">C</button>
-                <button onclick="pressCalc('sin')" class="btn-op">sin</button>
-                <button onclick="pressCalc('cos')" class="btn-op">cos</button>
-                <button onclick="pressCalc('/')" class="btn-op">/</button>
-                
-                <button onclick="pressCalc('7')">7</button>
-                <button onclick="pressCalc('8')">8</button>
-                <button onclick="pressCalc('9')">9</button>
-                <button onclick="pressCalc('*')" class="btn-op">*</button>
-                
-                <button onclick="pressCalc('4')">4</button>
-                <button onclick="pressCalc('5')">5</button>
-                <button onclick="pressCalc('6')">6</button>
-                <button onclick="pressCalc('-')" class="btn-op">-</button>
-                
-                <button onclick="pressCalc('1')">1</button>
-                <button onclick="pressCalc('2')">2</button>
-                <button onclick="pressCalc('3')">3</button>
-                <button onclick="pressCalc('+')" class="btn-op">+</button>
-                
-                <button onclick="pressCalc('0')">0</button>
-                <button onclick="pressCalc('.')">.</button>
-                <button onclick="pressCalc('sqrt')" class="btn-op">√</button>
-                <button onclick="pressCalc('=')" class="btn-eq">=</button>
+            <!-- Pwodwi 3 -->
+            <div class="product-card fade-in">
+                <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
+                <h3 class="product-title">L.U.C Signature Cap</h3>
+                <p class="product-price">$15.00</p>
+                <button class="btn-buy">Achte Kounye a</button>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Input file kache anba a -->
-    <input type="file" id="hiddenFileSelector" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Level Up Collective. Tout Dwa Rezève.</p>
+    </footer>
 
+    <!-- JavaScript pou animasyon (Scroll Fade-in) -->
     <script>
-        let selectedFile = null;
-        let currentUploadType = 'exam'; // 'exam' oswa 'note'
-        let calcVal = "";
+        document.addEventListener("DOMContentLoaded", function() {
+            // Sèvi ak IntersectionObserver olye de onscroll event
+            // Lojik sa a pi bon pou pèfòmans (ekonomize memwa ak CPU)
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15 // Deklanche lè 15% nan eleman an parèt
+            };
 
-        function toggleSidebarMenu() {
-            const menu = document.getElementById('sidebarMenu');
-            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-        }
-
-        function togglePanicMode() {
-            const mainContent = document.getElementById('mainContent');
-            const panicPage = document.getElementById('panicPage');
-            document.getElementById('sidebarMenu').style.display = 'none';
-            
-            if (mainContent.style.display === 'none') {
-                mainContent.style.display = 'flex';
-                panicPage.style.display = 'none';
-            } else {
-                mainContent.style.display = 'none';
-                panicPage.style.display = 'block';
-            }
-        }
-
-        function openModal(id) {
-            document.getElementById(id).style.display = 'flex';
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
-
-        function openCalculator() {
-            closeModal('plusModal');
-            openModal('calcModal');
-        }
-
-        function triggerFileUpload(type) {
-            currentUploadType = type;
-            closeModal('plusModal');
-            document.getElementById('hiddenFileSelector').click();
-        }
-
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) {
-                selectedFile = file;
-                const preview = document.getElementById('filePreview');
-                document.getElementById('fileNameTxt').innerText = `[${currentUploadType === 'exam' ? 'Egzamen' : 'Nòt'}] ${file.name}`;
-                preview.style.display = 'flex';
-            }
-        }
-
-        function clearSelectedFile() {
-            selectedFile = null;
-            document.getElementById('filePreview').style.display = 'none';
-        }
-
-        function appendMessage(sender, text) {
-            const chatMessages = document.getElementById('chatMessages');
-            const msgDiv = document.createElement('div');
-            msgDiv.classList.add('msg', sender);
-            
-            const senderName = sender === 'user' ? 'Maxime' : 'Gemini Flash';
-            msgDiv.innerHTML = `<div class="msg-sender">${senderName}</div><div class="msg-text">${text}</div>`;
-            
-            chatMessages.appendChild(msgDiv);
-            main = document.querySelector('main');
-            main.scrollTop = main.scrollHeight;
-        }
-
-        async function sendMessage() {
-            const inputField = document.getElementById('userInput');
-            const text = inputField.value.trim();
-
-            if (!text && !selectedFile) return;
-
-            let promptText = text;
-            if (selectedFile) {
-                appendMessage('user', `🖼️ Voye foto: ${selectedFile.name}\n${text}`);
-            } else {
-                appendMessage('user', text);
-            }
-            
-            inputField.value = "";
-            const currentFile = selectedFile;
-            const currentType = currentUploadType;
-            clearSelectedFile();
-
-            // Simulation oswa Koneksyon API
-            appendMessage('ai', "Thinking...");
-
-            const formData = new FormData();
-            if (currentFile) formData.append('file', currentFile);
-            formData.append('prompt', promptText);
-            formData.append('type', currentType);
-
-            try {
-                const response = await fetch('http://127.0.0.1:5000/api/solve-exam', {
-                    method: 'POST',
-                    body: formData
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Sispann obsève apre l fin parèt pou pèfòmans
+                    }
                 });
-                const data = await response.json();
-                
-                // Retire mesaj "Thinking..." lan pou mete vrè repons lan
-                const lastMsg = document.getElementById('chatMessages').lastChild;
-                if (data.success) {
-                    lastMsg.querySelector('.msg-text').innerText = data.solution;
-                } else {
-                    lastMsg.querySelector('.msg-text').innerText = `Erè: ${data.error}`;
-                }
-            } catch (error) {
-                const lastMsg = document.getElementById('chatMessages').lastChild;
-                lastMsg.querySelector('.msg-text').innerText = "Erè rezo. Asire w kòd Python (app.py) a ap kouri an lokal.";
-            }
-        }
+            }, observerOptions);
 
-        function pressCalc(key) {
-            const display = document.getElementById('calcDisplay');
-            if (key === 'C') { calcVal = ""; display.value = "0"; }
-            else if (key === '=') {
-                try { if (calcVal !== "") { display.value = eval(calcVal); calcVal = display.value; } }
-                catch(e) { display.value = "Erè"; calcVal = ""; }
-            } else if (key === 'sin' || key === 'cos' || key === 'sqrt') {
-                try {
-                    let currentNum = parseFloat(display.value || 0);
-                    let res = 0;
-                    if (key === 'sin') res = Math.sin(currentNum * Math.PI / 180);
-                    if (key === 'cos') res = Math.cos(currentNum * Math.PI / 180);
-                    if (key === 'sqrt') res = Math.sqrt(currentNum);
-                    display.value = res; calcVal = res.toString();
-                } catch(e) { display.value = "Erè"; calcVal = ""; }
-            } else {
-                if (display.value === "0" && key !== '.') calcVal = "";
-                calcVal += key; display.value = calcVal;
-            }
-        }
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
     </script>
 </body>
 </html>
