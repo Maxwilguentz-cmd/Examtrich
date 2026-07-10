@@ -81,7 +81,7 @@
         /* === HERO SECTION === */
         #hero {
             height: 100vh;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('edited-image.png');
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)), url('59DECB44-1325-4085-A7F8-C2FDE905AC64.jpeg');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -98,6 +98,7 @@
             font-weight: 700;
             letter-spacing: 2px;
             margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
 
         #hero p {
@@ -105,11 +106,15 @@
             font-weight: 300;
             margin-bottom: 40px;
             max-width: 600px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
         }
 
         .btn {
-            background-color: var(--white);
-            color: var(--black);
             padding: 12px 30px;
             border-radius: 30px;
             font-weight: 600;
@@ -120,10 +125,25 @@
             border: none;
         }
 
-        .btn:hover {
-            background-color: var(--black);
+        .btn-video {
+            background-color: var(--white);
+            color: var(--black);
+        }
+
+        .btn-video:hover {
+            background-color: var(--gold);
             color: var(--white);
-            border: 1px solid var(--white);
+        }
+
+        .btn-store {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-store:hover {
+            background-color: var(--white);
+            color: var(--black);
         }
 
         /* === STORY SECTION === */
@@ -176,7 +196,6 @@
             position: relative;
         }
 
-        /* Placeholder pour videyo */
         .video-card img {
             width: 100%;
             height: 100%;
@@ -190,6 +209,12 @@
             color: var(--white);
             opacity: 0.8;
             cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            color: var(--gold);
         }
 
         /* === STORE SECTION === */
@@ -246,6 +271,11 @@
             cursor: pointer;
             width: 100%;
             font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--gold);
         }
 
         /* === FOOTER === */
@@ -257,11 +287,11 @@
             font-size: 0.9rem;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             #hero h1 { font-size: 2.5rem; }
             #story p { font-size: 1.2rem; }
-            .nav-links { display: none; /* Ka ajoute yon menu hamburger pita */ }
+            .hero-buttons { flex-direction: column; gap: 10px; width: 80%; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
@@ -270,8 +300,7 @@
     <!-- Navigasyon -->
     <nav>
         <div class="logo">
-            <!-- Sèvi ak logo L.U.C a isit la -->
-            <img src="edited-image_2.png" alt="LUC Logo">
+            <img src="7AAD9D39-A583-4035-AD0C-173EA5EBF076.png" alt="LUC Logo">
         </div>
         <div class="nav-links">
             <a href="#story">Istwa Nou</a>
@@ -284,7 +313,10 @@
     <header id="hero">
         <h1 class="fade-in">REVOLISYON AN KÒMANSE LA.</h1>
         <p class="fade-in">Stil, Kilti, ak Kreyativite san limit. Nou se Level Up Collective.</p>
-        <a href="#store"><button class="btn fade-in">Eksplore Koleksyon an</button></a>
+        <div class="hero-buttons fade-in">
+            <a href="#media"><button class="btn btn-video">Gade Videyo Yo</button></a>
+            <a href="#store"><button class="btn btn-store">Vizite Boutik la</button></a>
+        </div>
     </header>
 
     <!-- Istwa Mak la -->
@@ -299,19 +331,16 @@
     <section id="media">
         <h2 class="section-title fade-in">Eksperyans Sinema</h2>
         <div class="media-grid">
-            <!-- Kat Videyo 1 -->
             <div class="video-card fade-in">
-                <img src="2CE1BE33-8EFB-44AC-B389-181176CF7C7E.jpeg" alt="Video Thumbnail 1">
+                <img src="59DECB44-1325-4085-A7F8-C2FDE905AC64.jpeg" alt="LUC Black Outfits">
                 <div class="play-btn">▶</div>
             </div>
-            <!-- Kat Videyo 2 -->
             <div class="video-card fade-in">
-                <img src="edited-image_3.png" alt="Video Thumbnail 2">
+                <img src="65676913-A3E5-42AA-B5A1-30C704826A11.jpeg" alt="LUC Style Lineup">
                 <div class="play-btn">▶</div>
             </div>
-            <!-- Kat Videyo 3 -->
             <div class="video-card fade-in">
-                <img src="edited-image.png" alt="Video Thumbnail 3">
+                <img src="59DECB44-1325-4085-A7F8-C2FDE905AC64.jpeg" alt="LUC Video Thumbnail 3">
                 <div class="play-btn">▶</div>
             </div>
         </div>
@@ -321,22 +350,18 @@
     <section id="store">
         <h2 class="section-title fade-in" style="color: var(--black);">L.U.C Store</h2>
         <div class="store-grid">
-            <!-- Pwodwi 1 -->
             <div class="product-card fade-in">
-                <!-- Mete yon imaj t-shirt isit la -->
                 <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
                 <h3 class="product-title">The Revolution Tee</h3>
                 <p class="product-price">$25.00</p>
                 <button class="btn-buy">Achte Kounye a</button>
             </div>
-            <!-- Pwodwi 2 -->
             <div class="product-card fade-in">
                 <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
                 <h3 class="product-title">Collective Hoodie (Black)</h3>
                 <p class="product-price">$55.00</p>
                 <button class="btn-buy">Achte Kounye a</button>
             </div>
-            <!-- Pwodwi 3 -->
             <div class="product-card fade-in">
                 <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
                 <h3 class="product-title">L.U.C Signature Cap</h3>
@@ -351,22 +376,20 @@
         <p>&copy; 2026 Level Up Collective. Tout Dwa Rezève.</p>
     </footer>
 
-    <!-- JavaScript pou animasyon (Scroll Fade-in) -->
+    <!-- JavaScript pou animasyon -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            // Sèvi ak IntersectionObserver olye de onscroll event
-            // Lojik sa a pi bon pou pèfòmans (ekonomize memwa ak CPU)
             const observerOptions = {
                 root: null,
                 rootMargin: "0px",
-                threshold: 0.15 // Deklanche lè 15% nan eleman an parèt
+                threshold: 0.15
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); // Sispann obsève apre l fin parèt pou pèfòmans
+                        observer.unobserve(entry.target);
                     }
                 });
             }, observerOptions);
