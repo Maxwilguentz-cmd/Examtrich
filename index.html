@@ -4,25 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exam Sit - AI Study Assistant</title>
-    <!-- Tailwind CSS v4 pou bèl stil rapid -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        .hidden-input { display: none; }
-    </style>
+    <!-- Nou mete Tailwind v3 ki pi estab pou CDN dirèk san bug -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@3.4.15"></script>
 </head>
 <body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
 
-    <!-- Fo Paj pou Panic Mode (Kache pa default) -->
-    <div id="panicPage" class="hidden bg-white text-black p-8 min-h-screen font-serif">
+    <!-- Fo Paj pou Panic Mode (Kache nèt pa default ak CSS dirèk) -->
+    <div id="panicPage" class="bg-white text-black p-8 min-h-screen font-serif" style="display: none;">
         <h1 class="text-3xl font-bold border-b border-black pb-2">Diksyonè Kreyòl - Trimès 3</h1>
         <p class="mt-4 text-gray-700 italic">Modil rechèch lengwistik pou elèv segondè.</p>
         <h2 class="text-xl font-bold mt-6">1. Morfoloji ak Sintaks</h2>
         <p class="mt-2">Estrikti lang kreyòl la baze sou yon sistèm gramatikal solid kote mo yo pa chanje fòm selon jan de ou nonb...</p>
-        <button onclick="togglePanicMode()" class="mt-8 text-xs text-gray-400 hover:underline block">Retounen nan etid</button>
+        <button onclick="togglePanicMode()" class="mt-8 text-xs text-gray-400 hover:underline block cursor-pointer">Retounen nan etid</button>
     </div>
 
     <!-- Tout Kontni Sit la -->
-    <div id="mainContent">
+    <div id="mainContent" style="display: block;">
         <!-- Header -->
         <header class="border-b border-gray-800 bg-gray-950 p-4 sticky top-0 z-50">
             <div class="max-w-6xl mx-auto flex justify-between items-center">
@@ -31,7 +28,7 @@
                 </h1>
                 <div class="flex items-center gap-3">
                     <!-- Bouton Panic Ijan -->
-                    <button onclick="togglePanicMode()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors shadow-md">
+                    <button onclick="togglePanicMode()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors shadow-md cursor-pointer">
                         🚨 PANIC MODE
                     </button>
                     <span class="text-xs bg-gray-800 text-gray-400 px-3 py-1 rounded-full">Trimès 3</span>
@@ -80,7 +77,7 @@
                         </div>
 
                         <!-- Input file kache -->
-                        <input type="file" id="fileSelector" accept="image/*,.pdf" class="hidden-input" onchange="handleFileSelect(event)">
+                        <input type="file" id="fileSelector" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(event)">
                         
                         <!-- Dropzone -->
                         <button onclick="document.getElementById('fileSelector').click()" class="w-full border-2 border-dashed border-gray-700 hover:border-blue-500 rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors bg-gray-900/50">
@@ -89,7 +86,7 @@
                             <span class="text-xs text-gray-500" id="selectedFileName">Okenn fichye chwazi</span>
                         </button>
 
-                        <button onclick="processUpload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition-colors shadow-md">
+                        <button onclick="processUpload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition-colors shadow-md cursor-pointer">
                             Analize ak Sove
                         </button>
                     </div>
@@ -100,30 +97,30 @@
                     <h2 class="text-sm font-semibold mb-3 text-gray-400 uppercase tracking-wider">🧮 Calculatrice Scientifique</h2>
                     <input type="text" id="calcDisplay" readonly class="w-full bg-gray-900 border border-gray-800 rounded-lg p-3 text-right text-xl font-mono mb-3 text-green-400 focus:outline-none" value="0">
                     <div class="grid grid-cols-4 gap-2 text-sm font-mono">
-                        <button onclick="pressCalc('C')" class="bg-red-900/50 hover:bg-red-900 p-2 rounded text-red-200">C</button>
-                        <button onclick="pressCalc('sin')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300">sin</button>
+                        <button onclick="pressCalc('C')" class="bg-red-900/50 hover:bg-red-900 p-2 rounded text-red-200 cursor-pointer">C</button>
+                        <button onclick="pressCalc('sin')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300 cursor-pointer">sin</button>
                         <button onclick="pressCalc('cos')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300">cos</button>
-                        <button onclick="pressCalc('/')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">/</button>
+                        <button onclick="pressCalc('/')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300 cursor-pointer">/</button>
                         
-                        <button onclick="pressCalc('7')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">7</button>
-                        <button onclick="pressCalc('8')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">8</button>
-                        <button onclick="pressCalc('9')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">9</button>
-                        <button onclick="pressCalc('*')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">*</button>
+                        <button onclick="pressCalc('7')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">7</button>
+                        <button onclick="pressCalc('8')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">8</button>
+                        <button onclick="pressCalc('9')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">9</button>
+                        <button onclick="pressCalc('*')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300 cursor-pointer">*</button>
                         
-                        <button onclick="pressCalc('4')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">4</button>
-                        <button onclick="pressCalc('5')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">5</button>
-                        <button onclick="pressCalc('6')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">6</button>
-                        <button onclick="pressCalc('-')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">-</button>
+                        <button onclick="pressCalc('4')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">4</button>
+                        <button onclick="pressCalc('5')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">5</button>
+                        <button onclick="pressCalc('6')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">6</button>
+                        <button onclick="pressCalc('-')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300 cursor-pointer">-</button>
                         
-                        <button onclick="pressCalc('1')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">1</button>
-                        <button onclick="pressCalc('2')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">2</button>
-                        <button onclick="pressCalc('3')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">3</button>
-                        <button onclick="pressCalc('+')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300">+</button>
+                        <button onclick="pressCalc('1')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">1</button>
+                        <button onclick="pressCalc('2')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">2</button>
+                        <button onclick="pressCalc('3')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">3</button>
+                        <button onclick="pressCalc('+')" class="bg-blue-900/40 hover:bg-blue-900/60 p-2 rounded text-blue-300 cursor-pointer">+</button>
                         
-                        <button onclick="pressCalc('0')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">0</button>
-                        <button onclick="pressCalc('.')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded">.</button>
-                        <button onclick="pressCalc('sqrt')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300">√</button>
-                        <button onclick="pressCalc('=')" class="bg-green-600 hover:bg-green-700 p-2 rounded text-white font-bold">=</button>
+                        <button onclick="pressCalc('0')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">0</button>
+                        <button onclick="pressCalc('.')" class="bg-gray-900 hover:bg-gray-800 p-2 rounded cursor-pointer">.</button>
+                        <button onclick="pressCalc('sqrt')" class="bg-gray-800 hover:bg-gray-700 p-2 rounded text-gray-300 cursor-pointer">√</button>
+                        <button onclick="pressCalc('=')" class="bg-green-600 hover:bg-green-700 p-2 rounded text-white font-bold cursor-pointer">=</button>
                     </div>
                 </div>
             </div>
@@ -146,11 +143,11 @@
                     </div>
                 </div>
 
-                <!-- Editè ak Zòn Kòpi (Pou modifye repons lan anvan ou ekri l) -->
+                <!-- Editè ak Zòn Kòpi -->
                 <div class="bg-gray-950 border border-gray-800 rounded-xl p-4 shadow-lg flex flex-col gap-2">
                     <div class="flex justify-between items-center">
                         <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">📝 Editè ak Pwòp Chanjman Pa w</h3>
-                        <button onclick="copyEditorText()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-2.5 py-1 rounded">Kopye Tèks la</button>
+                        <button onclick="copyEditorText()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-2.5 py-1 rounded cursor-pointer">Kopye Tèks la</button>
                     </div>
                     <textarea id="responseEditor" class="w-full bg-gray-900 border border-gray-800 rounded-lg p-3 text-sm font-sans h-44 text-gray-200 focus:outline-none focus:border-blue-500" placeholder="Repons kalibre a ap afiche la a tou pou w ka modifye l oswa mete ti fot ekriti pa w pou sekirite..."></textarea>
                 </div>
@@ -161,7 +158,6 @@
 
     <!-- JavaScript Lojik -->
     <script>
-        // Chaje memwa lokal depi nan localStorage si li egziste, si non kreye yon estrikti nèf
         let aiMemory = JSON.parse(localStorage.getItem('exam_sit_memory')) || {
             fizik: [], chimi: [], math: [], biologi: [], geologie: [],
             francais: [], creole: [], geographie: [], philozofi: [],
@@ -169,8 +165,6 @@
         };
 
         let selectedFile = null;
-
-        // Inisyalizasyon kontè yo nan kòmansman
         updateMemoryStats();
 
         function handleFileSelect(event) {
@@ -212,10 +206,10 @@
             const panicPage = document.getElementById('panicPage');
             if (mainContent.style.display === 'none') {
                 mainContent.style.display = 'block';
-                panicPage.classList.add('hidden');
+                panicPage.style.display = 'none';
             } else {
                 mainContent.style.display = 'none';
-                panicPage.classList.remove('hidden');
+                panicPage.style.display = 'block';
             }
         }
 
@@ -246,11 +240,9 @@
                         date: new Date().toLocaleDateString()
                     });
 
-                    // Sove nòt yo nèt nan localStorage
                     localStorage.setItem('exam_sit_memory', JSON.stringify(aiMemory));
-
                     logToTerminal(`Klasifikasyon reyisi: Mete nan dosye **${subjectText}**`, 'success');
-                    logToTerminal(`Done fòma ak estil ekriti pwofè a kalibre nan memwa sistèm nan.`, 'ai');
+                    logToTerminal(`Done fòma ak stil ekriti pwofè a kalibre nan memwa sistèm nan.`, 'ai');
                     updateMemoryStats();
 
                 } else if (uploadType === 'exam') {
@@ -261,17 +253,12 @@
 
                         if (isTextSubject) {
                             logToTerminal(`ANALIZ TÈKS AK SIMILARITE EGZAK (AI Santral):`, "success");
-                            
                             let resTxt = "1. Ki est la mère de Lucilien?\n-> Rose bâtîtes\n\n2. Quel est le thème principal du texte?\n-> La liberté des esclaves d'après le manuscrit.";
-                            
                             logToTerminal(`<br><b class="text-white">1. Ki est la mère de Lucilien?</b><br><span class="text-green-400">-> Rose bâtîtes</span>`, "info");
                             editor.value = resTxt;
-
                         } else {
                             logToTerminal(`ALINYÈMAN SOU METÒD PWOFÈ A: Ranplase chif yo sèlman san chanje estrikti a.`, "ai");
-                            
                             let resMath = "Pwoblèm chimi detekte:\nFòmil pwofè a: n = m / M\nNouvo chif: m = 25g, M = 50g/mol\n\nRepons kalibre:\nn = 25 / 50 = 0.5 mol";
-                            
                             logToTerminal(`<br><b class="text-white">Repons kalibre:</b><br><span class="text-green-400">n = 25 / 50 = 0.5 mol</span>`, "info");
                             editor.value = resMath;
                         }
@@ -284,7 +271,6 @@
             }, 1200);
         }
 
-        // LOJIK KALKILATRIS SYANTIFIK LA
         let calcVal = "";
         function pressCalc(key) {
             const display = document.getElementById('calcDisplay');
@@ -308,7 +294,6 @@
                     if (key === 'sin') res = Math.sin(currentNum * Math.PI / 180);
                     if (key === 'cos') res = Math.cos(currentNum * Math.PI / 180);
                     if (key === 'sqrt') res = Math.sqrt(currentNum);
-                    
                     display.value = res;
                     calcVal = res.toString();
                 } catch(e) {
