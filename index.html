@@ -17,39 +17,35 @@
         main { max-width: 1152px; margin: 0 auto; padding: 1rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
         @media (min-width: 1024px) { main { grid-template-columns: 1fr 2fr; } }
         
-        .box { background-color: #030712; border: 1px solid #1f2937; border-radius: 0.75rem; padding: 1.25rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); }
+        .box { background-color: #030712; border: 1px solid #1f2937; border-radius: 0.75rem; padding: 1.25rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; }
         h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; color: #e5e7eb; }
         .subtitle { font-size: 0.75rem; color: #9ca3af; margin-bottom: 1rem; }
         
         label { display: block; font-size: 0.75rem; font-weight: 500; color: #9ca3af; margin-bottom: 0.25rem; }
-        select, textarea { width: 100%; background-color: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 0.5rem; font-size: 0.875rem; color: #e5e7eb; outline: none; margin-bottom: 0.75rem; }
-        select:focus, textarea:focus { border-color: #3b82f6; }
+        select, textarea, input[type="text"] { width: 100%; background-color: #111827; border: 1px solid #374151; border-radius: 0.5rem; padding: 0.5rem; font-size: 0.875rem; color: #e5e7eb; outline: none; margin-bottom: 0.75rem; }
+        select:focus, textarea:focus, input[type="text"]:focus { border-color: #3b82f6; }
         
-        .dropzone { width: 100%; border: 2px dashed #374151; border-radius: 0.75rem; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; background-color: rgba(17, 24, 39, 0.5); color: #e5e7eb; margin-bottom: 0.75rem; }
+        .dropzone { width: 100%; border: 2px dashed #374151; border-radius: 0.75rem; padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; background-color: rgba(17, 24, 39, 0.5); color: #e5e7eb; margin-bottom: 0.75rem; }
         .dropzone:hover { border-color: #3b82f6; }
         .action-btn { width: 100%; background-color: #2563eb; color: white; font-weight: 600; padding: 0.625rem; border-radius: 0.5rem; font-size: 0.875rem; border: none; cursor: pointer; }
         .action-btn:hover { background-color: #1d4ed8; }
         
-        .calc-display { width: 100%; background-color: #111827; border: 1px solid #1f2937; border-radius: 0.5rem; padding: 0.75rem; text-align: right; font-family: monospace; font-size: 1.25rem; color: #4ade80; margin-bottom: 0.75rem; outline: none; }
-        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; font-family: monospace; }
-        .calc-grid button { background-color: #111827; color: #e5e7eb; padding: 0.5rem; border-radius: 0.25rem; border: none; cursor: pointer; }
-        .calc-grid button:hover { background-color: #1f2937; }
-        .calc-grid .btn-c { background-color: rgba(127, 29, 29, 0.5); color: #fca5a5; }
-        .calc-grid .btn-c:hover { background-color: #7f1d1d; }
-        .calc-grid .btn-op { background-color: rgba(30, 58, 138, 0.4); color: #93c5fd; }
-        .calc-grid .btn-op:hover { background-color: rgba(30, 58, 138, 0.6); }
-        .calc-grid .btn-eq { background-color: #16a34a; color: white; font-weight: bold; }
-        .calc-grid .btn-eq:hover { background-color: #15803d; }
+        /* Chat Interface */
+        .chat-container { display: flex; flex-direction: column; height: 450px; background-color: #030712; border: 1px solid #1f2937; border-radius: 0.75rem; overflow: hidden; }
+        .chat-header { background-color: #111827; padding: 0.75rem 1rem; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
         
-        .terminal-box { display: flex; flex-direction: column; background-color: #030712; border: 1px solid #1f2937; border-radius: 0.75rem; overflow: hidden; height: 350px; }
-        .terminal-header { background-color: #111827; padding: 0.75rem 1rem; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; }
-        .dots { display: flex; gap: 0.5rem; align-items: center; }
-        .dot { width: 0.75rem; height: 0.75rem; border-radius: 9999px; }
-        .terminal-logs { padding: 1rem; flex: 1; overflow-y: auto; font-family: monospace; font-size: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .msg { max-width: 80%; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 0.875rem; line-height: 1.4; }
+        .msg.user { background-color: #2563eb; color: white; align-self: flex-end; border-bottom-right-radius: 0; }
+        .msg.ai { background-color: #1f2937; color: #f3f4f6; align-self: flex-start; border-bottom-left-radius: 0; border: 1px solid #374151; }
         
+        .chat-input-area { padding: 0.75rem; background-color: #111827; border-top: 1px solid #1f2937; display: flex; gap: 0.5rem; }
+        .chat-input-area input { margin-bottom: 0; flex: 1; }
+        .send-btn { background-color: #3b82f6; color: white; border: none; padding: 0 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; }
+        .send-btn:hover { background-color: #2563eb; }
+
         #panicPage { background-color: white; color: black; padding: 2rem; min-height: 100vh; font-family: Georgia, serif; }
         #panicPage h1 { font-size: 1.875rem; font-weight: bold; border-bottom: 1px solid black; padding-bottom: 0.5rem; }
-        #panicPage p { margin-top: 1rem; color: #374151; }
         
         .flex-center { display: flex; align-items: center; gap: 0.5rem; }
         .text-muted { font-size: 0.75rem; color: #9ca3af; font-family: monospace; }
@@ -60,17 +56,13 @@
     <div id="panicPage" style="display: none;">
         <h1>Diksyonè Kreyòl - Trimès 3</h1>
         <p style="font-style: italic; color: #4b5563;">Modil rechèch lengwistik pou elèv segondè.</p>
-        <h2 style="color: black; font-size: 1.25rem; margin-top: 1.5rem; font-weight: bold;">1. Morfoloji ak Sintaks</h2>
-        <p>Estrikti lang kreyòl la baze sou yon sistèm gramatikal solid kote mo yo pa chanje fòm selon jan de ou nonb...</p>
         <button onclick="togglePanicMode()" style="margin-top: 2rem; font-size: 0.75rem; color: #9ca3af; background: none; border: none; text-decoration: underline; cursor: pointer;">Retounen nan etid</button>
     </div>
 
     <div id="mainContent" style="display: block;">
         <header>
             <div class="header-container">
-                <h1 class="logo">
-                    <span>🧠</span> Exam Sit AI
-                </h1>
+                <h1 class="logo"><span>🧠</span> Exam Sit AI</h1>
                 <div class="flex-center">
                     <button onclick="togglePanicMode()" class="panic-btn">🚨 PANIC MODE</button>
                     <span class="tag-trimestre">Trimès 3</span>
@@ -79,138 +71,85 @@
         </header>
 
         <main>
+            <!-- Panel Kontwòl ak Voye Fichye -->
             <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                 <div class="box">
-                    <h2>Voye Fichye / Foto</h2>
-                    <p class="subtitle">Voye nòt klas yo chak jou oswa yon egzamen pou korije.</p>
+                    <h2>Paramèt ak Fichye</h2>
+                    <p class="subtitle">Chwazi matyè a epi voye dokiman ou si ou vle.</p>
                     
-                    <div>
-                        <label>Chwazi Matyè a:</label>
-                        <select id="subjectSelect">
-                            <option value="fizik">Fizik</option>
-                            <option value="chimi">Chimi</option>
-                            <option value="math">Matematik</option>
-                            <option value="biologi">Biyoloji</option>
-                            <option value="francais">Fransè</option>
-                            <option value="creole">Kreyòl</option>
-                            <option value="philozofi">Filozofi</option>
-                        </select>
+                    <label>Chwazi Matyè a:</label>
+                    <select id="subjectSelect">
+                        <option value="fizik">Fizik</option>
+                        <option value="chimi">Chimi</option>
+                        <option value="math">Matematik</option>
+                        <option value="biologi">Biyoloji</option>
+                        <option value="francais">Fransè</option>
+                        <option value="creole">Kreyòl</option>
+                        <option value="philozofi">Filozofi</option>
+                    </select>
 
-                        <label>Kisa w ap voye a?</label>
-                        <select id="uploadType">
-                            <option value="note">Nòt Klas (Pou Memwa AI a)</option>
-                            <option value="exam">Fèy Egzamen (Pou Korije)</option>
-                        </select>
-
-                        <input type="file" id="fileSelector" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(event)">
-                        
-                        <div onclick="document.getElementById('fileSelector').click()" class="dropzone">
-                            <span style="font-size: 1.5rem;">📸</span>
-                            <span style="font-size: 0.875rem; font-weight: 500;">Foto oswa dokiman</span>
-                            <span style="font-size: 0.75rem; color: #6b7280;" id="selectedFileName">Okenn fichye chwazi</span>
-                        </div>
-
-                        <button onclick="processUpload()" class="action-btn">Analize ak Sove</button>
+                    <input type="file" id="fileSelector" accept="image/*,.pdf" style="display: none;" onchange="handleFileSelect(event)">
+                    
+                    <div onclick="document.getElementById('fileSelector').click()" class="dropzone">
+                        <span style="font-size: 1.5rem;">📸</span>
+                        <span style="font-size: 0.875rem; font-weight: 500;">Mete yon Foto (Opsyonèl)</span>
+                        <span style="font-size: 0.75rem; color: #6b7280;" id="selectedFileName">Okenn fichye chwazi</span>
                     </div>
-                </div>
-
-                <div class="box">
-                    <h2 style="font-size: 0.875rem; color: #9ca3af; text-transform: uppercase;">🧮 Calculatrice Scientifique</h2>
-                    <input type="text" id="calcDisplay" readonly class="calc-display" value="0">
-                    <div class="calc-grid">
-                        <button onclick="pressCalc('C')" class="btn-c">C</button>
-                        <button onclick="pressCalc('sin')" style="color: #d1d5db;">sin</button>
-                        <button onclick="pressCalc('cos')" style="color: #d1d5db;">cos</button>
-                        <button onclick="pressCalc('/')" class="btn-op">/</button>
-                        
-                        <button onclick="pressCalc('7')">7</button>
-                        <button onclick="pressCalc('8')">8</button>
-                        <button onclick="pressCalc('9')">9</button>
-                        <button onclick="pressCalc('*')" class="btn-op">*</button>
-                        
-                        <button onclick="pressCalc('4')">4</button>
-                        <button onclick="pressCalc('5')">5</button>
-                        <button onclick="pressCalc('6')">6</button>
-                        <button onclick="pressCalc('-')" class="btn-op">-</button>
-                        
-                        <button onclick="pressCalc('1')">1</button>
-                        <button onclick="pressCalc('2')">2</button>
-                        <button onclick="pressCalc('3')">3</button>
-                        <button onclick="pressCalc('+')" class="btn-op">+</button>
-                        
-                        <button onclick="pressCalc('0')">0</button>
-                        <button onclick="pressCalc('.')">.</button>
-                        <button onclick="pressCalc('sqrt')" style="color: #d1d5db;">√</button>
-                        <button onclick="pressCalc('=')" class="btn-eq">=</button>
-                    </div>
+                    
+                    <button onclick="clearFile()" id="clearFileBtn" class="panic-btn" style="display:none; margin-bottom: 0.5rem; background-color: #374151;">Anile Foto a</button>
                 </div>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 1rem;">
-                <div class="terminal-box">
-                    <div class="terminal-header">
-                        <div class="dots">
-                            <span class="dot" style="background-color: #ef4444;"></span>
-                            <span class="dot" style="background-color: #eab308;"></span>
-                            <span class="dot" style="background-color: #22c55e;"></span>
-                            <span class="text-muted" style="margin-left: 0.5rem;">ai_terminal_output.log</span>
-                        </div>
-                        <div class="text-muted" id="memoryStats" style="color: #60a5fa;">Memwa: 0 nòt sove</div>
+            <!-- Panel Chat Pwofesyonèl la -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="flex-center">
+                        <span style="color: #4ade80;">●</span>
+                        <span style="font-weight: 600; font-size: 0.875rem;">Asistan AI Ekspè</span>
                     </div>
-                    <div id="terminalLogs" class="terminal-logs">
-                        <div style="color: #6b7280;">&gt; Sistèm pare. Mòd Kominikasyon API Aktive.</div>
-                    </div>
+                    <span class="text-muted" id="statusText">Sistèm Pare</span>
                 </div>
 
-                <div class="box" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
-                        <h3 class="text-muted" style="text-transform: uppercase; font-weight: 600;">📝 Editè Tèks Pa w</h3>
-                        <button onclick="copyEditorText()" style="font-size: 0.75rem; background-color: #1f2937; color: #d1d5db; padding: 0.25rem 0.5rem; border-radius: 0.25rem; border: none; cursor: pointer;">Kopye Tèks</button>
-                    </div>
-                    <textarea id="responseEditor" style="height: 150px; margin-bottom: 0;" placeholder="Repons reyèl la ap parèt la a apre analiz la..."></textarea>
+                <!-- Kote mesaj yo ap parèt -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg ai">Bonjou Maxime! Mwen se asistan AI ou. Chwazi yon matyè, ekri m sa k ap toudi w la oswa voye yon foto egzamen pou m rezoud li nèt pou ou kounye a.</div>
+                </div>
+
+                <!-- Input pou Itilizatè a ekri -->
+                <div class="chat-input-area">
+                    <input type="text" id="userInput" placeholder="Poze AI a yon keksyon oswa esplike pwoblèm nan..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                    <button onclick="sendMessage()" class="send-btn">Voye</button>
                 </div>
             </div>
         </main>
     </div>
 
     <script>
-        let aiMemory = JSON.parse(localStorage.getItem('exam_sit_memory')) || {
-            fizik: [], chimi: [], math: [], biologi: [], francais: [], creole: [], philozofi: []
-        };
-
         let selectedFile = null;
-        updateMemoryStats();
 
         function handleFileSelect(event) {
             const file = event.target.files[0];
             if (file) {
                 selectedFile = file;
                 document.getElementById('selectedFileName').innerText = file.name;
-                logToTerminal(`Fichye chwazi: ${file.name}`, 'info');
+                document.getElementById('clearFileBtn').style.display = 'block';
+                appendMessage('user', `Mwen chwazi foto: ${file.name}`);
             }
         }
 
-        function logToTerminal(message, type = 'info') {
-            const terminal = document.getElementById('terminalLogs');
-            const logEntry = document.createElement('div');
-            let color = '#d1d5db';
-            let prefix = '&gt; ';
-            
-            if (type === 'success') color = '#4ade80';
-            if (type === 'error') color = '#f87171';
-            if (type === 'warning') color = '#f59e0b';
-            if (type === 'ai') { color = '#60a5fa'; prefix = '[AI]: '; }
-
-            logEntry.style.color = color;
-            logEntry.innerHTML = `${prefix}${message}`;
-            terminal.appendChild(logEntry);
-            terminal.scrollTop = terminal.scrollHeight;
+        function clearFile() {
+            selectedFile = null;
+            document.getElementById('selectedFileName').innerText = "Okenn fichye chwazi";
+            document.getElementById('clearFileBtn').style.display = 'none';
         }
 
-        function updateMemoryStats() {
-            let total = 0;
-            for (let matyè in aiMemory) { total += aiMemory[matyè].length; }
-            document.getElementById('memoryStats').innerText = `Memwa: ${total} nòt sove`;
+        function appendMessage(sender, text) {
+            const chatMessages = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('msg', sender);
+            msgDiv.innerText = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
         function togglePanicMode() {
@@ -225,32 +164,33 @@
             }
         }
 
-        function copyEditorText() {
-            const editor = document.getElementById('responseEditor');
-            editor.select();
-            document.execCommand('copy');
-            alert('Kopye !');
-        }
-
-        // KONNEKSYON REYÈL AK BACKEND PYTHON LAN
-        async function processUpload() {
-            if (!selectedFile) {
-                logToTerminal("Erè: Chwazi yon foto anvan.", 'error');
-                return;
-            }
+        // FONKSYON REYÈL KI POSE KEKSYON OKANMAN VOYE FOTO BAY BACKEND PYTHON LAN
+        async function sendMessage() {
+            const inputField = document.getElementById('userInput');
+            const text = inputField.value.trim();
             const subject = document.getElementById('subjectSelect').value;
-            const uploadType = document.getElementById('uploadType').value;
-            const editor = document.getElementById('responseEditor');
+            const statusText = document.getElementById('statusText');
 
-            logToTerminal(`Voye imaj la bay Sèvè Python pou analiz ak API Gemini...`, 'warning');
-            editor.value = "Y ap kalkile repons yo, tann yon ti moman...";
+            if (!text && !selectedFile) return;
+
+            // Afiche mesaj itilizatè a si l te ekri yon tèks
+            if (text) {
+                appendMessage('user', text);
+                inputField.value = "";
+            }
+
+            statusText.innerText = "AI ap kalkile...";
+            appendMessage('ai', "Mwen resevwa demann ou an, m ap trete l ak sèvè a...");
 
             const formData = new FormData();
-            formData.append('file', selectedFile);
+            if (selectedFile) {
+                formData.append('file', selectedFile);
+            }
+            formData.append('prompt', text);
             formData.append('subject', subject);
 
             try {
-                // Sèvè Python lokal k ap kouri sou PC ou
+                // Koneksyon dirèk ak Backend Python lokal ou a
                 const response = await fetch('http://127.0.0.1:5000/api/solve-exam', {
                     method: 'POST',
                     body: formData
@@ -259,48 +199,19 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    logToTerminal(`Egzamen rezoud avèk siksè pa AI a!`, 'success');
-                    editor.value = data.solution;
-                    
-                    if (uploadType === 'note') {
-                        aiMemory[subject].push({ name: selectedFile.name, date: new Date().toLocaleDateString() });
-                        localStorage.setItem('exam_sit_memory', JSON.stringify(aiMemory));
-                        updateMemoryStats();
-                    }
+                    appendMessage('ai', data.solution);
+                    statusText.innerText = "Sistèm Pare";
                 } else {
-                    logToTerminal(`Erè nan sèvè: ${data.error}`, 'error');
-                    editor.value = "Sistèm nan pa kapab trete imaj sa a.";
+                    appendMessage('ai', `Erè nan sèvè: ${data.error}`);
+                    statusText.innerText = "Erè";
                 }
             } catch (error) {
-                logToTerminal(`Erè rezo: Asire w kòd Python an ap kouri sou PC ou!`, 'error');
-                editor.value = "Erè Koneksyon ak Backend Python lan.";
+                appendMessage('ai', "Mwen pa ka kontakte sèvè Python an. Asire w `app.py` ap kouri sou PC ou!");
+                statusText.innerText = "Erè Koneksyon";
                 console.error(error);
             }
 
-            selectedFile = null;
-            document.getElementById('selectedFileName').innerText = "Okenn fichye chwazi";
-        }
-
-        let calcVal = "";
-        function pressCalc(key) {
-            const display = document.getElementById('calcDisplay');
-            if (key === 'C') { calcVal = ""; display.value = "0"; }
-            else if (key === '=') {
-                try { if (calcVal !== "") { display.value = eval(calcVal); calcVal = display.value; } }
-                catch(e) { display.value = "Erè"; calcVal = ""; }
-            } else if (key === 'sin' || key === 'cos' || key === 'sqrt') {
-                try {
-                    let currentNum = parseFloat(display.value || 0);
-                    let res = 0;
-                    if (key === 'sin') res = Math.sin(currentNum * Math.PI / 180);
-                    if (key === 'cos') res = Math.cos(currentNum * Math.PI / 180);
-                    if (key === 'sqrt') res = Math.sqrt(currentNum);
-                    display.value = res; calcVal = res.toString();
-                } catch(e) { display.value = "Erè"; calcVal = ""; }
-            } else {
-                if (display.value === "0" && key !== '.') calcVal = "";
-                calcVal += key; display.value = calcVal;
-            }
+            clearFile();
         }
     </script>
 </body>
