@@ -166,6 +166,43 @@
             font-weight: 400;
         }
 
+        /* === SOCIAL COUNTER SECTION === */
+        #stats {
+            background-color: var(--gray-light);
+            padding: 60px 5%;
+            text-align: center;
+            display: block;
+        }
+
+        .stats-container {
+            display: block;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            display: inline-block;
+            width: 28%;
+            margin: 0 2%;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
         /* === MEDIA SECTION === */
         #media {
             background-color: var(--black);
@@ -217,36 +254,53 @@
             color: var(--gold);
         }
 
-        /* === STORE SECTION === */
+        /* === STORE SECTION (ORIZONTALE) === */
         #store {
             padding: 100px 5%;
-            background-color: var(--gray-light);
+            background-color: var(--white);
         }
 
-        .store-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            max-width: 1200px;
-            margin: 0 auto;
+        .store-scroll-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 20px 0;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .store-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .store-horizontal-wrapper {
+            display: block;
+            white-space: nowrap;
+            font-size: 0;
         }
 
         .product-card {
-            background: var(--white);
-            padding: 20px;
-            border-radius: 15px;
+            display: inline-block;
+            width: 300px;
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: 18px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
+            margin-right: 25px;
+            vertical-align: top;
+            white-space: normal;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .product-card:hover {
-            transform: scale(1.03);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
         }
 
         .product-card img {
             width: 100%;
-            height: 250px;
+            height: 220px;
             object-fit: contain;
             margin-bottom: 20px;
         }
@@ -260,14 +314,15 @@
         .product-price {
             color: var(--gray-dark);
             margin-bottom: 20px;
+            font-weight: 500;
         }
 
         .btn-buy {
             background-color: var(--black);
             color: var(--white);
-            padding: 10px 20px;
+            padding: 12px 20px;
             border: none;
-            border-radius: 20px;
+            border-radius: 25px;
             cursor: pointer;
             width: 100%;
             font-weight: bold;
@@ -278,13 +333,88 @@
             background-color: var(--gold);
         }
 
+        /* === FÒM KONTAK SECTION === */
+        #contact {
+            padding: 100px 5%;
+            background-color: var(--gray-light);
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-container h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .contact-container p {
+            color: var(--gray-dark);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--gray-dark);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5e5ea;
+            border-radius: 12px;
+            background-color: var(--gray-light);
+            color: var(--black);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--black);
+        }
+
+        .btn-submit {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--gold);
+        }
+
         /* === FOOTER === */
         footer {
             background-color: var(--black);
-            color: var(--white);
+            color: #86868b;
             text-align: center;
             padding: 40px 20px;
             font-size: 0.9rem;
+            border-top: 1px solid #111;
         }
 
         @media (max-width: 768px) {
@@ -292,6 +422,9 @@
             #story p { font-size: 1.2rem; }
             .hero-buttons { flex-direction: column; gap: 10px; width: 80%; }
             .nav-links { display: none; }
+            .stat-box { width: 100%; margin: 15px 0; }
+            .product-card { width: 260px; }
+            .contact-container { padding: 25px; }
         }
     </style>
 </head>
@@ -306,6 +439,7 @@
             <a href="#story">Istwa Nou</a>
             <a href="#media">Medya</a>
             <a href="#store">Boutik</a>
+            <a href="#contact">Kontak</a>
         </div>
     </nav>
 
@@ -327,6 +461,24 @@
         </p>
     </section>
 
+    <!-- Social Counter (Estatistik) -->
+    <section id="stats" class="fade-in">
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Abòne Fanmi</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Views Kontni</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Kilti Ayisyen</div>
+            </div>
+        </div>
+    </section>
+
     <!-- Medya / Videyo -->
     <section id="media">
         <h2 class="section-title fade-in">Eksperyans Sinema</h2>
@@ -346,28 +498,63 @@
         </div>
     </section>
 
-    <!-- Boutik Rad -->
+    <!-- Boutik Rad (Orizontal) -->
     <section id="store">
-        <h2 class="section-title fade-in" style="color: var(--black);">L.U.C Store</h2>
-        <div class="store-grid">
-            <div class="product-card fade-in">
-                <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
-                <h3 class="product-title">The Revolution Tee</h3>
-                <p class="product-price">$25.00</p>
-                <button class="btn-buy">Achte Kounye a</button>
+        <h2 class="section-title fade-in" style="color: var(--black); margin-bottom: 30px;">L.U.C Store</h2>
+        <div class="store-scroll-container fade-in">
+            <div class="store-horizontal-wrapper">
+                <!-- Pwodwi 1 -->
+                <div class="product-card">
+                    <div style="height: 220px; background: #e8e8ed; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #86868b;">Imaj Rad</div>
+                    <h3 class="product-title">The Revolution Tee</h3>
+                    <p class="product-price">$25.00</p>
+                    <button class="btn-buy">Achte Kounye a</button>
+                </div>
+                <!-- Pwodwi 2 -->
+                <div class="product-card">
+                    <div style="height: 220px; background: #e8e8ed; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #86868b;">Imaj Rad</div>
+                    <h3 class="product-title">Collective Hoodie</h3>
+                    <p class="product-price">$55.00</p>
+                    <button class="btn-buy">Achte Kounye a</button>
+                </div>
+                <!-- Pwodwi 3 -->
+                <div class="product-card">
+                    <div style="height: 220px; background: #e8e8ed; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #86868b;">Imaj Rad</div>
+                    <h3 class="product-title">L.U.C Signature Cap</h3>
+                    <p class="product-price">$15.00</p>
+                    <button class="btn-buy">Achte Kounye a</button>
+                </div>
+                <!-- Pwodwi 4 -->
+                <div class="product-card">
+                    <div style="height: 220px; background: #e8e8ed; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-weight: 500; color: #86868b;">Imaj Rad</div>
+                    <h3 class="product-title">Vintage Cargo Pants</h3>
+                    <p class="product-price">$75.00</p>
+                    <button class="btn-buy">Achte Kounye a</button>
+                </div>
             </div>
-            <div class="product-card fade-in">
-                <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
-                <h3 class="product-title">Collective Hoodie (Black)</h3>
-                <p class="product-price">$55.00</p>
-                <button class="btn-buy">Achte Kounye a</button>
-            </div>
-            <div class="product-card fade-in">
-                <div style="height: 250px; background: #eee; margin-bottom: 20px; display: flex; align-items: center; justify-content: center;">Imaj Rad</div>
-                <h3 class="product-title">L.U.C Signature Cap</h3>
-                <p class="product-price">$15.00</p>
-                <button class="btn-buy">Achte Kounye a</button>
-            </div>
+        </div>
+    </section>
+
+    <!-- Fòm Kontak -->
+    <section id="contact" class="fade-in">
+        <div class="contact-container">
+            <h2>Kontakte Nou</h2>
+            <p>Pou kolaborasyon, kesyon sou boutik la oswa pwojè kiltirèl, ekri nou dirèkteman.</p>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Non Ranpli</label>
+                    <input type="text" id="name" name="name" placeholder="Mete non w..." required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Imel</label>
+                    <input type="email" id="email" name="email" placeholder="Mete imel ou..." required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mesaj</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Ekri mesaj ou la..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Voye Mesaj la</button>
+            </form>
         </div>
     </section>
 
